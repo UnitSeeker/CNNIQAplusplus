@@ -1,0 +1,82 @@
+[tool.poetry]
+name = "iqa-pytorch"
+version = "0.1.0"
+description = "PyTorch implementation of multi-task convolutional neural networks for image quality assessment"
+authors = ["Dingquan Li <dingquanli@pku.edu.cn>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.9"
+h5py = "^3.0.0"
+PyYAML = "^6.0"
+Pillow = "^10.0.0"
+numpy = "^1.24.0"
+scipy = "^1.11.0"
+torch = "^2.0.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.1"
+
+[tool.poetry.scripts]
+test = "pytest:main"
+tests = "pytest:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=.",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov", 
+    "--cov-report=xml:coverage.xml"
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests", 
+    "slow: Tests that take a long time to run"
+]
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "tests/*",
+    "venv/*",
+    ".venv/*", 
+    "*/venv/*",
+    "*/.venv/*",
+    "htmlcov/*",
+    ".pytest_cache/*",
+    "setup.py",
+    "*/migrations/*",
+    "*/settings/*",
+    "*/__pycache__/*"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:"
+]
+show_missing = true
+fail_under = 80
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
